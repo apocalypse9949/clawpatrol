@@ -2398,3 +2398,11 @@ func (r *HITLRegistry) Decide(id string, d runtime.HITLDecision) bool {
 		return false
 	}
 }
+
+var sensitiveQueryParam = regexp.MustCompile(
+	`(?i)(auth|token|secret|key|password|cookie)=([^&\s"']+)`,
+)
+
+func redactURLString(s string) string {
+	return sensitiveQueryParam.ReplaceAllString(s, "$1=***")
+}

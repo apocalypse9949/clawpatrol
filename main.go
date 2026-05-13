@@ -1526,7 +1526,7 @@ func (g *Gateway) splice(c net.Conn, host string) {
 	up, err := g.dialer.Dial("tcp", net.JoinHostPort(host, "443"))
 	if err != nil {
 		log.Printf("dial %s: %v", host, err)
-		g.emit(Event{Mode: "splice", Host: host, AgentIP: g.onboard.AgentIPFor(peerIP(c)), Action: "error", Reason: err.Error(), Ms: time.Since(start).Milliseconds()})
+		g.emit(Event{Mode: "splice", Host: host, AgentIP: g.onboard.AgentIPFor(peerIP(c)), Action: "error", Reason: redactURLString(err.Error()), Ms: time.Since(start).Milliseconds()})
 		return
 	}
 	defer func() { _ = up.Close() }()
@@ -2092,7 +2092,7 @@ func (g *Gateway) runApproveChain(ctx context.Context, stages []config.ApproveSt
 		}
 		v, err := ar.Approve(ctx, req)
 		if err != nil {
-			return runtime.ApproveVerdict{Decision: "deny", Reason: err.Error(), By: "gateway"}
+			return runtime.ApproveVerdict{Decision: "deny", Reason: redactURLString(err.Error()), By: "gateway"}
 		}
 		if v.Decision != "allow" {
 			if v.Decision == "" {
@@ -2550,7 +2550,7 @@ func (g *Gateway) wgRelay(c net.Conn, dstIP string, dstPort int) {
 	if err != nil {
 		g.sink.Emit(Event{
 			Mode: "relay", AgentIP: agentPip, Agent: profile,
-			Host: host, Action: "deny", Reason: err.Error(),
+			Host: host, Action: "deny", Reason: redactURLString(err.Error()),
 			Ms: time.Since(start).Milliseconds(),
 		})
 		return
