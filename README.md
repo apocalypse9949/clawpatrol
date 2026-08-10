@@ -1,4 +1,4 @@
-# clawpatrol
+# clawpatrol 
 
 Clawpatrol is a MITM gateway that sits between your AI agents — `claude`, `codex`, `gh` — and the upstream APIs they talk to. It injects credentials so the agent never sees them, enforces per-endpoint rules, and pulls a human into the loop when something needs explicit approval.
 
